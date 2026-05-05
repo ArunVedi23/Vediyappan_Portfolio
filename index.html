@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vediyappan M — Analytics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #071428;
+  --navy2: #0d1f3c;
+  --blue: #1a56e8;
+  --blue2: #3b82f6;
+  --cyan: #06b6d4;
+  --gold: #f59e0b;
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --text: #0f172a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--navy);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{width:12px;height:12px;background:var(--cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .2s,height .2s,background .2s}
+#cur-r{width:36px;height:36px;border:1.5px solid rgba(6,182,212,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease}
+a:hover~#cur,button:hover~#cur{width:20px;height:20px}
+
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold));width:0%;box-shadow:0 0 12px rgba(6,182,212,.8)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;transition:all .4s}
+nav.sc{background:rgba(7,20,40,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(6,182,212,.15);box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.nb{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);text-decoration:none}
+.nb em{font-style:italic;color:var(--cyan)}
+.nl{display:flex;gap:2.5rem;list-style:none}
+.nl a{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.55);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;padding-bottom:4px;position:relative}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--cyan);transition:width .3s}
+.nl a:hover{color:var(--cyan)}
+.nl a:hover::after{width:100%}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 5% 80px;position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 20% 50%,rgba(26,86,232,.12) 0%,transparent 60%),radial-gradient(ellipse 80% 60% at 80% 30%,rgba(6,182,212,.08) 0%,transparent 50%),var(--navy)}
+.hgl{position:absolute;inset:0;overflow:hidden}
+.hgl::before{content:'';position:absolute;inset:-50%;background-image:linear-gradient(rgba(6,182,212,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.055) 1px,transparent 1px);background-size:80px 80px;animation:gm 20s linear infinite}
+@keyframes gm{to{transform:translate(80px,80px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:of 8s ease-in-out infinite}
+.o1{width:500px;height:500px;background:rgba(26,86,232,.12);top:-100px;right:-100px}
+.o2{width:350px;height:350px;background:rgba(6,182,212,.1);bottom:0;left:10%;animation-delay:-3s}
+.o3{width:250px;height:250px;background:rgba(245,158,11,.07);top:30%;right:20%;animation-delay:-5s}
+@keyframes of{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hc{position:relative;z-index:2;max-width:780px}
+.heb{display:inline-flex;align-items:center;gap:10px;margin-bottom:2rem;animation:sr .8s cubic-bezier(.16,1,.3,1) both}
+.ebd{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pl 2s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 8px #4ade80}50%{box-shadow:0 0 20px #4ade80,0 0 40px rgba(74,222,128,.3)}}
+.ebt{font-size:.78rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+h1.hh{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7vw,5.5rem);color:var(--white);line-height:1.05;margin-bottom:1.5rem;animation:su .9s cubic-bezier(.16,1,.3,1) .1s both}
+h1.hh .l2{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+h1.hh .acc{color:var(--cyan);font-style:italic}
+.hd{font-size:1.1rem;color:rgba(255,255,255,.5);line-height:1.8;max-width:560px;margin-bottom:3rem;animation:su .9s cubic-bezier(.16,1,.3,1) .25s both}
+.ha{display:flex;gap:1.25rem;flex-wrap:wrap;animation:su .9s cubic-bezier(.16,1,.3,1) .4s both}
+.bg{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue),#1a3fcc);color:white;padding:14px 32px;border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s;border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 24px rgba(26,86,232,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.bg::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s}
+.bg:hover::before{left:100%}
+.bg:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(26,86,232,.6)}
+.bo{background:transparent;color:rgba(255,255,255,.8);padding:14px 32px;border-radius:10px;font-size:.9rem;font-weight:500;text-decoration:none;transition:all .3s;border:1px solid rgba(255,255,255,.2)}
+.bo:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:5rem;animation:su .9s cubic-bezier(.16,1,.3,1) .55s both}
+.hst{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem}
+.hsn{font-family:'Playfair Display',serif;font-size:2.6rem;color:white;line-height:1}
+.hsn .c{color:var(--cyan)}
+.hsl{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px;letter-spacing:.05em}
+.shi{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.3);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;z-index:2;animation:fi 1s 1.2s both}
+.shl{width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--cyan));animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes su{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sr{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* SECTIONS */
+.sl{background:var(--white);padding:120px 5%}
+.sd{background:var(--navy2);padding:120px 5%}
+.sde{background:var(--navy);padding:120px 5%}
+.stag{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.75rem;display:block}
+h2.dp{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.1;margin-bottom:1.25rem}
+.sl h2.dp{color:var(--navy)}
+.sd h2.dp,.sde h2.dp{color:white}
+.sint{font-size:1rem;line-height:1.8;max-width:580px}
+.sl .sint{color:var(--gray-600)}
+.sd .sint,.sde .sint{color:rgba(255,255,255,.5)}
+
+/* IMPACT */
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:4rem}
+.ic{position:relative;padding:2rem;border-radius:20px;overflow:hidden;background:white;border:1px solid var(--gray-200);transition:all .4s cubic-bezier(.16,1,.3,1)}
+.ic:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 24px 60px rgba(11,31,58,.15);border-color:rgba(26,86,232,.2)}
+.icb{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ic:hover .icb{transform:scaleX(1)}
+.iico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;transition:transform .3s}
+.ic:hover .iico{transform:rotate(-8deg) scale(1.1)}
+.ib{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--navy);line-height:1}
+.ib .hi{color:var(--blue)}
+.idesc{font-size:.875rem;color:var(--gray-600);line-height:1.7;margin-top:.6rem}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin-top:4rem}
+.pc{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);transition:all .4s cubic-bezier(.16,1,.3,1)}
+.pc:hover{transform:translateY(-10px);border-color:rgba(6,182,212,.3);box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 40px rgba(6,182,212,.08)}
+.pt{height:210px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ca{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;gap:6px;padding:0 20px;height:100px;opacity:.22}
+.br{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.6);animation:bg 1.5s ease both}
+@keyframes bg{from{height:0}}
+.pti{position:relative;z-index:1;text-align:center}
+.pti .em{font-size:2.8rem;display:block;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3));animation:ib 3s ease-in-out infinite}
+@keyframes ib{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pti h4{color:white;font-family:'Playfair Display',serif;font-size:1.1rem;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tceo{background:linear-gradient(135deg,#071428,#1a3fcc)}
+.tfin{background:linear-gradient(135deg,#052e16,#047857)}
+.tops{background:linear-gradient(135deg,#1e1b4b,#6d28d9)}
+.ttxn{background:linear-gradient(135deg,#431407,#c2410c)}
+.tana{background:linear-gradient(135deg,#0c2340,#0369a1)}
+.teng{background:linear-gradient(135deg,#1c1917,#57534e)}
+.ttab{background:linear-gradient(135deg,#0f2240,#1d4ed8)}
+.pb2{padding:1.75rem}
+.ptag{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.75rem;display:block}
+.pb2 h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:white;margin-bottom:.6rem}
+.pb2 p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:1.25rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:.7rem;font-weight:500;padding:4px 12px;border-radius:100px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);transition:all .2s}
+.pc:hover .pill{border-color:rgba(6,182,212,.3);color:rgba(6,182,212,.8)}
+
+/* TECH */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:4rem}
+.tgr{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1.75rem;position:relative;overflow:hidden;transition:all .3s}
+.tgr::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transition:transform .4s}
+.tgr:hover{background:rgba(255,255,255,.06);border-color:rgba(6,182,212,.2)}
+.tgr:hover::before{transform:scaleX(1)}
+.tgl{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.25rem}
+.ti{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:.875rem;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.05)}
+.ti:last-child{border-bottom:none}
+.ti::before{content:'▸';color:var(--cyan);font-size:.6rem}
+
+/* PIPELINE */
+.pw{margin-top:4rem}
+.pr{display:flex;align-items:center;flex-wrap:wrap;justify-content:center}
+.pn{background:white;border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem 1.25rem;text-align:center;min-width:140px;flex:1;max-width:175px;transition:all .3s}
+.pn:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,86,232,.15);border-color:var(--blue)}
+.pn .pi{font-size:2rem;margin-bottom:.75rem}
+.pn h4{font-size:.875rem;font-weight:600;color:var(--navy)}
+.pn p{font-size:.72rem;color:var(--gray-400);margin-top:4px}
+.pconn{flex-shrink:0;padding:0 8px}
+.pl2{width:40px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));position:relative}
+.pl2::after{content:'▶';position:absolute;right:-6px;top:-7px;color:var(--cyan);font-size:.8rem}
+
+/* ABOUT */
+.aw{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:center}
+.acard{background:linear-gradient(145deg,#0d1f3c,#071428);border:1px solid rgba(6,182,212,.15);border-radius:28px;padding:3rem;position:relative;overflow:hidden}
+.acard::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.1),transparent 70%)}
+.acard::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,232,.1),transparent 70%)}
+.act{font-family:'Playfair Display',serif;font-size:1.4rem;color:white;margin-bottom:2rem;position:relative;z-index:1}
+.tli{display:flex;gap:1rem;margin-bottom:1.5rem;position:relative;z-index:1}
+.tld{width:10px;height:10px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px;box-shadow:0 0 10px rgba(245,158,11,.5)}
+.tlt{font-size:.875rem;color:rgba(255,255,255,.5);line-height:1.65}
+.tlt strong{color:white;display:block;margin-bottom:3px;font-weight:600}
+.at h2.dp{color:var(--navy);margin-bottom:1.5rem}
+.at p{color:var(--gray-600);line-height:1.85;font-size:.95rem;margin-bottom:1.25rem}
+
+/* CONTACT */
+.cw{max-width:700px;margin:0 auto;text-align:center}
+.ccard{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:4rem 3rem;margin-top:3rem;position:relative;overflow:hidden;transition:border-color .3s}
+.ccard:hover{border-color:rgba(6,182,212,.3)}
+.ccard::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.cel{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--blue),#1a3fcc);color:white;padding:16px 36px;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;margin-top:1.5rem;box-shadow:0 4px 24px rgba(26,86,232,.4)}
+.cel:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(26,86,232,.6)}
+
+footer{background:#030a14;padding:2rem 5%;text-align:center;font-size:.78rem;color:rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.05)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(50px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.lft{transform:translateX(-50px)}
+.rv.rgt{transform:translateX(50px)}
+.rv.vis{opacity:1;transform:translate(0)}
+.stg>*{opacity:0;transform:translateY(30px);transition:opacity .5s ease,transform .5s ease}
+.stg.vis>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stg.vis>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stg.vis>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.stg.vis>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.stg.vis>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.stg.vis>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+
+@media(max-width:768px){
+  .hs{grid-template-columns:1fr 1fr}
+  .nl{display:none}
+  .aw{grid-template-columns:1fr;gap:3rem}
+  .pg{grid-template-columns:1fr}
+  #cur,#cur-r{display:none}
+  body{cursor:auto}
+  .pr{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="pb"></div>
+<canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+
+<nav id="nav">
+  <a class="nb" href="#"><em>V</em>ediyappan M</a>
+  <ul class="nl">
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hgl"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="hc">
+    <div class="heb">
+      <div class="ebd"></div>
+      <span class="ebt">Analytics Engineer · Chennai, India</span>
+    </div>
+    <h1 class="hh">
+      Building the<br>
+      <span class="l2">Data Layer</span><br>
+      that drives <span class="acc">decisions</span>
+    </h1>
+    <p class="hd">
+      End-to-end owner of Power BI &amp; Tableau platforms at Mobi — engineering global dashboards,
+      AWS data pipelines, and reporting architecture serving C-suite and operations across Southeast Asia.
+    </p>
+    <div class="ha">
+      <a href="#projects" class="bg">View Dashboards →</a>
+      <a href="#contact" class="bo">Get in Touch</a>
+    </div>
+    <div class="hs">
+      <div class="hst">
+        <div class="hsn"><span class="counter c" data-target="70">0</span>%</div>
+        <div class="hsl">Performance Improvement</div>
+      </div>
+      <div class="hst">
+        <div class="hsn"><span style="color:var(--cyan);font-size:2rem">9s → 3s</span></div>
+        <div class="hsl">Dashboard Load Time</div>
+      </div>
+      <div class="hst">
+        <div class="hsn"><span class="counter c" data-target="6">0</span><span class="c">+</span></div>
+        <div class="hsl">Live BI Dashboards</div>
+      </div>
+    </div>
+  </div>
+  <div class="shi"><div class="shl"></div><span>Scroll</span></div>
+</section>
+
+<!-- IMPACT -->
+<section class="sl" id="impact">
+  <div class="rv">
+    <span class="stag">Measurable Impact</span>
+    <h2 class="dp">Numbers That<br>Changed the Platform</h2>
+    <p class="sint">Every optimization is measured. Here's the before-and-after of taking full analytics ownership at Mobi.</p>
+  </div>
+  <div class="ig stg">
+    <div class="ic"><div class="icb"></div><div class="iico">⚡</div><div class="ib"><span class="counter-l" data-target="70">0</span><span class="hi">%</span></div><div class="idesc">Reduction in data modeling complexity after Power BI platform overhaul.</div></div>
+    <div class="ic"><div class="icb"></div><div class="iico">🕐</div><div class="ib" style="font-size:2rem"><span class="hi">9s → 3s</span></div><div class="idesc">Dashboard load time slashed 67% through deep query and model restructuring.</div></div>
+    <div class="ic"><div class="icb"></div><div class="iico">🗄️</div><div class="ib"><span class="counter-l" data-target="4">0</span><span class="hi">×</span></div><div class="idesc">Faster SQL — queries reduced from 4 minutes to 1.36 minutes using CTEs.</div></div>
+    <div class="ic"><div class="icb"></div><div class="iico">🌍</div><div class="ib"><span class="counter-l" data-target="3">0</span></div><div class="idesc">Countries unified — Malaysia, Indonesia &amp; India — into one global platform.</div></div>
+    <div class="ic"><div class="icb"></div><div class="iico">✅</div><div class="ib"><span class="hi">Zero</span></div><div class="idesc">Production issues post-deployment across all dashboards and pipelines.</div></div>
+    <div class="ic"><div class="icb"></div><div class="iico">🔗</div><div class="ib"><span class="counter-l" data-target="28">0</span></div><div class="idesc">Live Tableau data connections powering the global analytics platform.</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sd" id="projects">
+  <div class="rv">
+    <span class="stag">Dashboard Portfolio</span>
+    <h2 class="dp">Dashboards Delivered</h2>
+    <p class="sint">All designed, built and maintained independently — from raw pipeline to final visual layer.</p>
+  </div>
+  <div class="pg stg">
+
+    <div class="pc">
+      <div class="pt tceo">
+        <div class="ca"><div class="br" style="height:55%;animation-delay:.1s"></div><div class="br" style="height:70%;animation-delay:.2s"></div><div class="br" style="height:90%;animation-delay:.3s"></div><div class="br" style="height:75%;animation-delay:.4s"></div><div class="br" style="height:60%;animation-delay:.5s"></div><div class="br" style="height:85%;animation-delay:.6s"></div></div>
+        <div class="pti"><span class="em">📊</span><h4>CEO Dashboard</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Power BI · Executive</span><h3>CEO / High-Level Overview</h3><p>Global KPI view with USD metrics, quarterly GPV trends, and dynamic 2025 targets for GPV, Revenue &amp; Margin across all countries.</p><div class="pills"><span class="pill">USD Reporting</span><span class="pill">Multi-Country</span><span class="pill">Target Tracking</span><span class="pill">DAX</span></div></div>
+    </div>
+
+    <div class="pc">
+      <div class="pt tfin">
+        <div class="ca"><div class="br" style="height:40%;animation-delay:.1s"></div><div class="br" style="height:65%;animation-delay:.2s"></div><div class="br" style="height:80%;animation-delay:.3s"></div><div class="br" style="height:95%;animation-delay:.4s"></div><div class="br" style="height:70%;animation-delay:.5s"></div></div>
+        <div class="pti"><span class="em">💹</span><h4>Finance Analytics</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Power BI · Finance</span><h3>Finance Dashboard</h3><p>Merchant-level GPV with local/USD toggle, sub-merchant drill-down, payment type filters, and dynamic target benchmarks.</p><div class="pills"><span class="pill">Merchant Analysis</span><span class="pill">Currency Conversion</span><span class="pill">Dynamic Targets</span></div></div>
+    </div>
+
+    <div class="pc">
+      <div class="pt tops">
+        <div class="ca"><div class="br" style="height:60%;animation-delay:.15s"></div><div class="br" style="height:45%;animation-delay:.25s"></div><div class="br" style="height:85%;animation-delay:.35s"></div><div class="br" style="height:55%;animation-delay:.45s"></div><div class="br" style="height:75%;animation-delay:.55s"></div><div class="br" style="height:90%;animation-delay:.65s"></div></div>
+        <div class="pti"><span class="em">⚙️</span><h4>Operations</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Power BI · Operations</span><h3>Operations Dashboard</h3><p>Track and enhance operational outcomes across merchant types and payment methods. Weekly/monthly GPV trend views.</p><div class="pills"><span class="pill">Operational KPIs</span><span class="pill">Weekly Trends</span><span class="pill">Multi-filter</span></div></div>
+    </div>
+
+    <div class="pc">
+      <div class="pt ttxn">
+        <div class="ca"><div class="br" style="height:50%;animation-delay:.1s"></div><div class="br" style="height:80%;animation-delay:.2s"></div><div class="br" style="height:65%;animation-delay:.3s"></div><div class="br" style="height:90%;animation-delay:.4s"></div><div class="br" style="height:70%;animation-delay:.5s"></div></div>
+        <div class="pti"><span class="em">💳</span><h4>Transactions Activity</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Power BI · Operations</span><h3>Transaction Dashboard</h3><p>9.5M+ transactions tracked with status KPIs, hour-level granularity, failure distribution, top affected method (FPX) &amp; host (PayNet).</p><div class="pills"><span class="pill">9.5M Transactions</span><span class="pill">Hourly Analysis</span><span class="pill">Failure Tracking</span></div></div>
+    </div>
+
+    <div class="pc">
+      <div class="pt tana">
+        <div class="ca"><div class="br" style="height:45%;animation-delay:.1s"></div><div class="br" style="height:75%;animation-delay:.2s"></div><div class="br" style="height:60%;animation-delay:.3s"></div><div class="br" style="height:88%;animation-delay:.4s"></div><div class="br" style="height:72%;animation-delay:.5s"></div><div class="br" style="height:55%;animation-delay:.6s"></div></div>
+        <div class="pti"><span class="em">📈</span><h4>Analytical Dashboard</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Power BI · Analytics</span><h3>Analytics Dashboard</h3><p>$10.45M revenue tracked with MoM (−17.68%) and DTD (−80.52%) trend shifts. Transaction volume breakdown by payment type.</p><div class="pills"><span class="pill">MoM Analysis</span><span class="pill">DTD Shifts</span><span class="pill">Revenue Tracking</span></div></div>
+    </div>
+
+    <div class="pc">
+      <div class="pt ttab">
+        <div class="ca"><div class="br" style="height:70%;animation-delay:.1s"></div><div class="br" style="height:50%;animation-delay:.2s"></div><div class="br" style="height:85%;animation-delay:.3s"></div><div class="br" style="height:60%;animation-delay:.4s"></div><div class="br" style="height:95%;animation-delay:.5s"></div></div>
+        <div class="pti"><span class="em">🗺️</span><h4>Tableau Global Platform</h4></div>
+      </div>
+      <div class="pb2"><span class="ptag">Tableau · Multi-Country</span><h3>Tableau Global Platform</h3><p>Full Tableau site with 28 data connections — Malaysia (17), Indonesia (5), India (5), Global Merge (1). Built on Tableau Prep + AWS S3.</p><div class="pills"><span class="pill">28 Connections</span><span class="pill">Tableau Prep</span><span class="pill">AWS S3</span><span class="pill">ETL Flows</span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="sde" id="stack">
+  <div class="rv">
+    <span class="stag">Technical Arsenal</span>
+    <h2 class="dp">Full-Stack BI<br>Engineering</h2>
+    <p class="sint">Touching every layer — from raw transaction data in S3 to the final pixel in an executive dashboard.</p>
+  </div>
+  <div class="tg stg">
+    <div class="tgr"><div class="tgl">BI &amp; Visualization</div><div class="ti">Power BI Desktop &amp; Service</div><div class="ti">Tableau Desktop &amp; Server</div><div class="ti">Tableau Prep Builder</div><div class="ti">DAX (Data Analysis Expressions)</div><div class="ti">Power Query — M Language</div></div>
+    <div class="tgr"><div class="tgl">Data Engineering</div><div class="ti">AWS S3 (Data Storage)</div><div class="ti">AWS Glue (ETL)</div><div class="ti">Python · Pandas · Boto3</div><div class="ti">SQL — CTEs &amp; Indexing</div><div class="ti">Pipeline Architecture</div></div>
+    <div class="tgr"><div class="tgl">Architecture &amp; Design</div><div class="ti">Global Data Modeling</div><div class="ti">USD Currency Normalization</div><div class="ti">Star Schema Design</div><div class="ti">Multi-country Dataset Merge</div><div class="ti">Incremental Refresh Strategy</div></div>
+    <div class="tgr"><div class="tgl">Domain Expertise</div><div class="ti">Fintech / Payments Analytics</div><div class="ti">Executive &amp; C-Suite Reporting</div><div class="ti">FP&amp;A Dashboard Design</div><div class="ti">GPV, Revenue &amp; Margin Tracking</div><div class="ti">Transaction Failure Analysis</div></div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="sl">
+  <div class="rv">
+    <span class="stag">Data Architecture</span>
+    <h2 class="dp">End-to-End Pipeline</h2>
+    <p class="sint">From raw transaction data in AWS S3 to boardroom-ready dashboards — every layer designed solo.</p>
+  </div>
+  <div class="pw rv">
+    <div class="pr">
+      <div class="pn"><div class="pi">🗄️</div><h4>AWS S3</h4><p>Raw per-country storage</p></div>
+      <div class="pconn"><div class="pl2"></div></div>
+      <div class="pn"><div class="pi">⚙️</div><h4>AWS Glue</h4><p>Python/Pandas ETL jobs</p></div>
+      <div class="pconn"><div class="pl2"></div></div>
+      <div class="pn"><div class="pi">🔄</div><h4>SQL Layer</h4><p>CTE-optimized queries</p></div>
+      <div class="pconn"><div class="pl2"></div></div>
+      <div class="pn"><div class="pi">🌐</div><h4>Global Merge</h4><p>Multi-country consolidation</p></div>
+      <div class="pconn"><div class="pl2"></div></div>
+      <div class="pn"><div class="pi">📊</div><h4>BI Layer</h4><p>Power BI &amp; Tableau</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sl" id="about" style="padding-top:0">
+  <div class="aw">
+    <div class="acard rv lft">
+      <div class="act">Journey at Mobi</div>
+      <div class="tli"><div class="tld"></div><div class="tlt"><strong>Took Full Ownership</strong>Inherited fragmented dashboards with 9-second load times and zero global visibility.</div></div>
+      <div class="tli"><div class="tld"></div><div class="tlt"><strong>Rebuilt the Foundation</strong>Redesigned models, merged multi-country datasets, standardized to USD, cut load time to 3s.</div></div>
+      <div class="tli"><div class="tld"></div><div class="tlt"><strong>Scaled the Platform</strong>Launched 6 Power BI dashboards and built Tableau platform with 28 live connections.</div></div>
+      <div class="tli"><div class="tld"></div><div class="tlt"><strong>Engineering-Grade Optimization</strong>Redesigned AWS Glue pipelines and made SQL queries 4× faster via CTEs.</div></div>
+    </div>
+    <div class="at rv rgt">
+      <span class="stag">About Me</span>
+      <h2 class="dp">Analytics Engineer with Full-Stack BI Ownership</h2>
+      <p>I'm Vediyappan M, a data analytics professional based in Chennai. At Mobi, I function as a one-person analytics engineering team — handling everything from pipeline architecture to executive dashboard delivery.</p>
+      <p>My approach is rooted in performance engineering first. Before building visuals, I optimize the foundation — SQL design, model architecture, and ETL reliability.</p>
+      <p>Currently serving Executive, Sales, KAM, Operations, Growth and FP&amp;A teams across Malaysia, Indonesia and India from a single unified platform.</p>
+      <a href="mailto:arunvedi686@gmail.com" class="bg" style="display:inline-block;margin-top:.5rem">Open to Opportunities →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sde" id="contact">
+  <div class="cw">
+    <div class="rv">
+      <span class="stag">Get In Touch</span>
+      <h2 class="dp">Let's Build Something<br><em style="font-style:italic;color:var(--cyan)">Remarkable</em></h2>
+      <p class="sint" style="margin:0 auto;text-align:center">Open to senior analytics engineering, BI architecture, or data platform roles where I can own the full stack — pipeline to dashboard.</p>
+    </div>
+    <div class="ccard rv">
+      <p style="color:rgba(255,255,255,.4);font-size:.875rem;margin-bottom:.5rem">Reach me directly</p>
+      <a href="mailto:arunvedi686@gmail.com" class="cel">📬 arunvedi686@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Vediyappan M · Analytics Engineer · Chennai, India</p>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function anim(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  cr.style.left=rx+'px';cr.style.top=ry+'px';
+  requestAnimationFrame(anim);
+})();
+
+// SCROLL PROGRESS + NAV
+window.addEventListener('scroll',()=>{
+  const st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pb').style.width=(st/dh*100)+'%';
+  document.getElementById('nav').classList.toggle('sc',st>60);
+});
+
+// PARTICLES
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function rsz(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+rsz();window.addEventListener('resize',rsz);
+for(let i=0;i<80;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,o:Math.random()*.25+.05});
+(function dp(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    pts.forEach((q,j)=>{
+      if(j<=i)return;
+      const dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(6,182,212,${.08*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke()}
+    });
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(6,182,212,${p.o})`;ctx.fill();
+  });
+  requestAnimationFrame(dp);
+})();
+
+// COUNTER
+function animCount(el,target,dur=1800){
+  let start=null;
+  (function step(ts){
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*target);
+    if(p<1)requestAnimationFrame(step);else el.textContent=target;
+  })(performance.now());
+}
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      e.target.querySelectorAll('.counter-l').forEach(el=>{
+        if(!el.dataset.done){el.dataset.done=1;animCount(el,+el.dataset.target)}
+      });
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.stg').forEach(el=>io.observe(el));
+
+// Hero counters
+setTimeout(()=>document.querySelectorAll('.counter').forEach(el=>animCount(el,+el.dataset.target)),800);
+</script>
+</body>
+</html>
